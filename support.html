@@ -1,31 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support — Auto Refresh+: Page Monitor for Safari</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support &amp; Safari Setup — Auto Refresh+: Page Monitor</title>
+  <meta name="description" content="Setup guide, keyboard shortcuts, and support for Auto Refresh+: Page Monitor for Safari on Mac, iPhone, and iPad." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/auto-refresh-site/support.html" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <img src="icon.png" alt="Auto Refresh+: Page Monitor icon" class="brand-img">
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="./">
+        <img src="icon.png" alt="Auto Refresh+: Page Monitor icon" />
         <span>Auto Refresh+</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="./">Home</a>
+        <a href="./#evaluator">Live Evaluator</a>
+        <a href="support.html" class="active">Support</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <main class="section">
-    <div class="container prose">
-      <h1>Auto Refresh+: Page Monitor — Support &amp; Setup (v1.2.0)</h1>
-      <p>Follow the quick steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, configure Price Thresholds, AND/OR keywords, and Element-Scoped SPA alerts, or contact support.</p>
+  <main class="prose" id="install">
+    <h1>Support &amp; Safari Setup (v1.2.0)</h1>
+    <p>Follow the steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, configure Price Thresholds, AND/OR keywords, and Element-Scoped SPA alerts, or reach support.</p>
 
+    <div class="prose-card">
       <h2>Enable in Safari on Mac</h2>
       <ol>
         <li>Open <strong>Auto Refresh Plus</strong> from Applications and open the <strong>Safari Setup</strong> tab.</li>
@@ -38,7 +42,7 @@
         <li>Open <strong>Settings → Apps → Safari → Extensions</strong>.</li>
         <li>Tap <strong>Auto Refresh+: Page Monitor</strong> and switch <strong>Allow Extension</strong> ON.</li>
         <li>Under Permissions, choose <strong>Allow</strong> for All Websites (or specific sites you monitor).</li>
-        <li>In Safari, tap the Extensions icon in the address bar anytime to pick a watched area, choose a chime tone, configure Active Hours or Max Reloads, or open the page in the native Companion Monitor.</li>
+        <li>In Safari, tap the Extensions icon in the address bar anytime to switch between the <strong>Timer</strong>, <strong>Monitor</strong>, and <strong>Alerts</strong> tabs or open the native Companion Monitor.</li>
       </ol>
 
       <h2>Keyboard Shortcuts (macOS Safari)</h2>
@@ -46,43 +50,44 @@
         <li><strong>Option + Shift + R</strong> — Start or stop auto refresh on the active Safari tab.</li>
         <li><strong>Option + Shift + H</strong> — Hard reload the active tab bypassing cache.</li>
       </ul>
+    </div>
 
+    <div class="prose-card">
       <h2>Frequently Asked Questions</h2>
       <h3>How does Price Threshold Watching (&lt; $250) work?</h3>
-      <p>Select <strong>Price &lt; X</strong> or <strong>Number &gt; X</strong> in the Watch Mode selector and enter your target threshold (for example, <code>250</code>). Auto Refresh+ parses localized currencies including <code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, and <code>¥3,500</code> as well as plain numeric counters.</p>
+      <p>Open the <strong>Monitor</strong> tab, select <strong>Price &lt; X</strong> or <strong>Number &gt; X</strong>, and enter your target threshold (for example, <code>250</code>). Auto Refresh+ parses localized currencies including <code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, and <code>¥3,500</code> as well as plain numeric counters.</p>
 
       <h3>What is the difference between Match ANY (OR) and Match ALL (AND)?</h3>
       <p>Choose <strong>Match ANY (OR)</strong> to alert when any comma-separated keyword matches, or <strong>Match ALL (AND)</strong> to wait until every listed keyword (such as <code>In Stock, Ships Today</code>) is matched together.</p>
 
       <h3>How does "Pick Area to Watch" avoid false alarms from ads or clocks?</h3>
-      <p>Click <strong>Pick Area to Watch</strong> inside the Safari popover, hover over the exact price, stock, or status box you care about, and click to lock it. Auto Refresh+ automatically filters out dynamic framework class hashes to generate a stable CSS selector and monitors only that element.</p>
+      <p>Click <strong>Pick Area to Watch</strong> inside the Monitor tab, hover over the exact price, stock, or status box you care about, and click to lock it. Auto Refresh+ filters out dynamic framework class hashes to generate a stable CSS selector and monitors only that element.</p>
 
       <h3>Does it detect live updates on React / SPA pages between reloads?</h3>
       <p>Yes. While monitoring is active, Auto Refresh+ attaches a lightweight local <code>MutationObserver</code> that catches live AJAX, WebSocket, and SPA DOM edits immediately—pulsing the changed box and displaying a side-by-side <strong>Before → After</strong> alert banner.</p>
 
       <h3>What happens if Safari blocks audio autoplay for the alert chime?</h3>
-      <p>All 3 chime tones (<strong>Crystal Ping</strong>, <strong>Double Bell</strong>, <strong>Urgent Sonar</strong>) are synthesized locally via Web Audio API. If a tab has not yet received user interaction and Safari suspends audio playback, Auto Refresh+ automatically triggers a crisp emerald screen-edge visual pulse alongside the alert banner.</p>
+      <p>All 3 chime tones (<strong>Crystal Ping</strong>, <strong>Double Bell</strong>, <strong>Urgent Sonar</strong>) are synthesized locally via Web Audio API. If a tab has not yet received user interaction and Safari suspends audio playback, Auto Refresh+ automatically triggers a crisp screen-edge visual pulse alongside the alert banner.</p>
 
       <h3>How do Active Hours and Max Reloads work?</h3>
-      <p>Set <strong>Max Reloads</strong> (e.g., 50) to stop refreshing automatically after N reloads, or enable <strong>Active Hours</strong> (such as 08:00 to 22:00) so monitoring pauses gently outside your schedule.</p>
+      <p>In the <strong>Timer</strong> tab, set <strong>Max Reloads</strong> (e.g., 50) to stop refreshing automatically after N reloads, or enable <strong>Active Hours</strong> (such as 08:00 to 22:00) so monitoring pauses gently outside your schedule.</p>
+    </div>
 
-      <h3>Can I watch for multiple keywords in Vietnamese, Japanese, Chinese, or Korean?</h3>
-      <p>Yes. Separate keywords with commas (for example, <code>In Stock, Còn hàng, 在庫あり</code>). Matching is case-insensitive with full Unicode NFC normalization.</p>
-
+    <div class="prose-card">
       <h2>Contact Support</h2>
-      <p>Have a question, bug report, or feature suggestion? Open a ticket on our official support page:<br>
+      <p>Have a question, bug report, or feature suggestion? Open a ticket on our official support page:<br />
       <a href="https://github.com/geometry-dash-4all/auto-refresh-site/issues/new" rel="noopener">Submit a Support Issue on GitHub →</a></p>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Auto Refresh+: Page Monitor for Safari</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
+  <div class="wrap">
+    <footer class="site">
+      <div>
+        <a href="./">Home</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
-    </div>
-  </footer>
+      <div>© 2026 Auto Refresh+: Page Monitor for Safari.</div>
+    </footer>
+  </div>
 </body>
 </html>

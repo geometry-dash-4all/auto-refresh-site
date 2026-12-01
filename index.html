@@ -1,99 +1,367 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto Refresh+: Page Monitor for Safari — Tab Reload &amp; Live Element Watcher</title>
-  <meta name="description" content="Auto-reload any Safari tab on custom or random intervals, pick exact price/stock elements to watch, catch live SPA DOM updates with Before→After diffs, and hear instant local chimes. 100% on-device for Mac, iPhone, and iPad.">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auto Refresh+: Page Monitor for Safari — Price Drop, Keyword &amp; Live SPA Alerts</title>
+  <meta name="description" content="Auto-reload any Safari tab on 1s–24h or random intervals, trigger alerts on Price &lt; X drops or AND/OR keywords, pick exact CSS elements, and inspect live SPA changes 100% on-device." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/auto-refresh-site/" />
+  <meta property="og:title" content="Auto Refresh+: Page Monitor for Safari" />
+  <meta property="og:description" content="Watch price drops (&lt; $250), AND/OR keywords, and live SPA DOM updates inside Safari on Mac, iPhone, and iPad — 100% on-device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geometry-dash-4all.github.io/auto-refresh-site/" />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/auto-refresh-site/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auto Refresh+: Page Monitor for Safari" />
+  <meta name="twitter:image" content="https://geometry-dash-4all.github.io/auto-refresh-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Auto Refresh+: Page Monitor",
+    "operatingSystem": "macOS, iOS, iPadOS",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "USD"
+    },
+    "url": "https://geometry-dash-4all.github.io/auto-refresh-site/",
+    "image": "https://geometry-dash-4all.github.io/auto-refresh-site/og-image.png",
+    "description": "100% on-device Safari Web Extension and native Companion App for Mac, iPhone, and iPad with 1s–24h timers, Price < X thresholds, AND/OR multi-keyword monitoring, Element Picker, and live SPA MutationObserver alerts."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Auto Refresh+ track my browsing history or watched pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Auto Refresh+: Page Monitor operates 100% locally on your Mac, iPhone, or iPad. Timers, CSS selectors, keywords, and alert history remain strictly on your device with Data Not Collected."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Price Drop Threshold watching work across currencies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose Price < X or Number > X in the Monitor tab and enter a numeric target such as 250. The engine parses $, €, £, ₫, ¥, and plain numeric counters locally to alert only when your threshold condition is met."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a recurring fee or account required?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. Auto Refresh+: Page Monitor is a single $2.99 one-time Universal Purchase covering macOS, iOS, and iPadOS — with both the Safari Extension and native SwiftUI Companion App included."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <img src="icon.png" alt="Auto Refresh+: Page Monitor icon" class="brand-img">
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="./">
+        <img src="icon.png" alt="Auto Refresh+: Page Monitor icon" />
         <span>Auto Refresh+</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#privacy">Privacy</a>
+        <a href="#features">Features</a>
+        <a href="#evaluator">Live Evaluator</a>
         <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
     <section class="hero">
-      <div class="container hero-inner">
-        <span class="badge">v1.2.0 Universal for Mac, iPhone &amp; iPad Safari • $2.99 One-Time</span>
-        <h1>Watch price drops, AND/OR keywords &amp; live page changes in Safari—100% locally.</h1>
-        <p class="lead"><strong>Auto Refresh+: Page Monitor</strong> reloads any Safari tab on a fixed or randomized timer, triggers instant alerts when prices drop below your threshold (<code>&lt; $250</code>) or all keywords match together, locks onto exact page regions with an interactive Element Picker, and tracks your last 20 trigger alerts—<strong>100% locally on your device.</strong></p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="support.html">Safari Setup Guide</a>
-          <a class="btn btn-secondary" href="privacy.html">Read Privacy Commitment</a>
+      <div class="pill">Safari Web Extension • Mac, iPhone &amp; iPad</div>
+      <h1>Watch Price Drops &amp; Live Page Changes Inside Safari</h1>
+      <p class="lead">
+        Auto Refresh+: Page Monitor reloads any Safari tab on fixed or random intervals, alerts on numeric price drops (<code>Price &lt; X</code>) and <code>AND</code>/<code>OR</code> keywords, locks onto exact page regions, and catches live SPA edits — 100% on-device.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="support.html#install">Get Auto Refresh+ for Safari</a>
+        <a class="btn secondary" href="#evaluator">Try Live Keyword &amp; Price Evaluator</a>
+      </div>
+      <div class="trust-bar">
+        <span>✓ 100% On-Device Processing</span>
+        <span>✓ Data Not Collected</span>
+        <span>✓ One-Time Lifetime Purchase</span>
+        <span>✓ 8-Language Localized Popup</span>
+      </div>
+    </section>
+
+    <!-- 3-Column App & Extension Showcase -->
+    <section class="showcase-grid" aria-label="Product screenshots">
+      <figure class="card showcase-card">
+        <img src="assets/preview-1.jpg" alt="Auto Refresh+ 3-tab Safari popup timer and live element monitor" loading="lazy" />
+        <figcaption>3-Tab Safari Popover: Hero Timer, Random Jitter, Active Hours &amp; Max Reloads</figcaption>
+      </figure>
+      <figure class="card showcase-card">
+        <img src="assets/preview-2.jpg" alt="Price Drop threshold watcher and AND/OR keyword monitor with Before to After diff banner" loading="lazy" />
+        <figcaption>Monitor Tab: Price &lt; X Thresholds, AND/OR Keywords &amp; Live SPA Diffs</figcaption>
+      </figure>
+      <figure class="card showcase-card">
+        <img src="assets/preview-3.jpg" alt="Auto Refresh+ native SwiftUI Companion App on iPhone and iPad" loading="lazy" />
+        <figcaption>Native Companion App &amp; Alert History Included for Mac, iPhone &amp; iPad</figcaption>
+      </figure>
+    </section>
+
+    <div id="features" class="section-head">
+      <h2>Precision Page Monitoring Built for Safari</h2>
+      <p>Clean 3-tab controls in Safari plus a full native SwiftUI Companion App — all running privately on your Mac, iPhone, and iPad.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-icon">⏱</div>
+        <h3>1s–24h &amp; Random Timers</h3>
+        <p>Pick quick presets (1s to 5m), parse custom durations like <code>2m30s</code>, randomize reload timing between Min &amp; Max, and guard tabs with Active Hours &amp; Max Reloads.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🏷</div>
+        <h3>Price &lt; X &amp; Counter Alerts</h3>
+        <p>Parse localized currencies (<code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, <code>¥3,500</code>) and numeric counters to trigger alerts only when values cross your target.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔎</div>
+        <h3>AND / OR Multi-Keyword Logic</h3>
+        <p>Switch between <strong>Match ANY (OR)</strong> and <strong>Match ALL (AND)</strong> for Appears or Disappears triggers across English, Vietnamese, and CJK with full Unicode NFC support.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◎</div>
+        <h3>Element Picker &amp; Live SPA</h3>
+        <p>Tap any price or stock box to lock a stable CSS selector (ignoring dynamic class hashes) and catch AJAX/SPA DOM updates between reloads with Before → After diffs.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔔</div>
+        <h3>3 Chimes &amp; Alert History</h3>
+        <p>Synthesize Crystal Ping, Double Bell, or Urgent Sonar locally via Web Audio API with visual pulse fallback, jump back to the last 20 alerts, or start 15s watch via macOS right-click.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Native App &amp; Zero Tracking</h3>
+        <p>Hand off any active tab URL, keyword, and CSS selector directly to the native SwiftUI Companion App. Zero cloud servers, zero accounts, and 8-language popup localization.</p>
+      </article>
+    </section>
+
+    <!-- Interactive Live Restock Keyword & Numeric Price Drop Evaluator -->
+    <section id="evaluator" class="tool-box">
+      <div class="tool-head">
+        <div>
+          <h2>Live Restock Keyword &amp; Numeric Price Drop Evaluator</h2>
+          <p style="margin:0;color:var(--muted);">Test how Auto Refresh+ evaluates page text locally — supports <code>$</code>, <code>€</code>, <code>£</code>, <code>₫</code>, <code>¥</code>, plain counters, and <code>AND</code>/<code>OR</code> multi-keyword rules.</p>
+        </div>
+        <a class="btn secondary sm" href="support.html#install">Enable in Safari →</a>
+      </div>
+
+      <div class="tool-presets" aria-label="Sample scenarios">
+        <button type="button" class="preset-chip" data-sample="price">Sample: Price Drop ($229.99 &lt; $250)</button>
+        <button type="button" class="preset-chip" data-sample="and">Sample: Restock AND Match</button>
+        <button type="button" class="preset-chip" data-sample="intl">Sample: Euro &amp; VND Restock</button>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-field">
+          <label for="evMode">Watch Mode</label>
+          <select id="evMode">
+            <option value="price_below">Price &lt; X (Drop Alert)</option>
+            <option value="price_above">Number &gt; X (Counter Alert)</option>
+            <option value="appears">Keyword Appears</option>
+            <option value="disappears">Keyword Disappears</option>
+          </select>
+        </div>
+        <div class="tool-field">
+          <label for="evLogic">Keyword Match Mode</label>
+          <select id="evLogic">
+            <option value="and">Match ALL (AND)</option>
+            <option value="or">Match ANY (OR)</option>
+          </select>
+        </div>
+        <div class="tool-field">
+          <label for="evKeywords">Keywords (Comma-Separated)</label>
+          <input id="evKeywords" value="In Stock, Ships Today" placeholder="e.g. In Stock, Ships Today" />
+        </div>
+        <div class="tool-field">
+          <label for="evThreshold">Numeric Threshold (X)</label>
+          <input id="evThreshold" type="text" value="250" placeholder="e.g. 250" />
+        </div>
+        <div class="tool-field full">
+          <label for="evPageText">Simulated Watched Element Text</label>
+          <textarea id="evPageText">Acoustic Studio Monitor Headphones — In Stock, Ships Today — Flash Deal $229.99</textarea>
         </div>
       </div>
+
+      <div class="tool-out" id="evResult">Evaluating watched text…</div>
     </section>
 
-    <section id="features" class="section">
-      <div class="container">
-        <h2>Precision monitoring built natively for Safari (v1.2.0)</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Price Drop &amp; Counter Thresholds</h3>
-            <p>Set <strong>Price &lt; X</strong> or <strong>Number &gt; X</strong> to parse <code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, <code>¥3,500</code>, and counters—catching exact price drops without false alarms.</p>
-          </article>
-          <article class="card">
-            <h3>Multi-Keyword AND / OR + 8 Languages</h3>
-            <p>Toggle between <strong>Match ANY (OR)</strong> and <strong>Match ALL (AND)</strong> across English, Vietnamese, and CJK, with the entire extension popup localized across 8 languages.</p>
-          </article>
-          <article class="card">
-            <h3>Element Picker &amp; Live SPA Watcher</h3>
-            <p>Click any price or stock box to lock a stable CSS selector and catch live AJAX/SPA DOM updates between reloads with a <strong>Before → After</strong> diff banner and synthesized chimes.</p>
-          </article>
-          <article class="card">
-            <h3>Alert History, Context Menu &amp; Caps</h3>
-            <p>Review or jump to the last 20 trigger alerts in the popup, start 15s refresh from Safari's macOS context menu, and guard tabs with Active Hours &amp; Max Reloads.</p>
-          </article>
-        </div>
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="card">
+        <h3>Does Auto Refresh+ track my browsing?</h3>
+        <p>No. Auto Refresh+: Page Monitor runs 100% locally on your Mac, iPhone, or iPad. Timers, watched CSS selectors, keywords, and alert history never leave your device.</p>
+      </div>
+      <div class="card">
+        <h3>How does Price &lt; X handle international currencies?</h3>
+        <p>It normalizes US, European, UK, Vietnamese, and Japanese formats including <code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, and <code>¥3,500</code> as well as plain numeric seat or stock counters.</p>
+      </div>
+      <div class="card">
+        <h3>Is there a recurring cost?</h3>
+        <p>Never. Auto Refresh+: Page Monitor is a $2.99 one-time Universal Purchase covering macOS, iOS, and iPadOS — with both the Safari Extension and native Companion App included.</p>
       </div>
     </section>
 
-    <section id="companion" class="section alt">
-      <div class="container">
-        <h2>Complete Native SwiftUI Companion App + One-Tap Native Bridge</h2>
-        <p class="sub">Buy once ($2.99 Universal Purchase) for Mac, iPhone, and iPad.</p>
-        <ul class="checklist">
-          <li><strong>One-Tap Safari Companion Bridge:</strong> Click <em>Open in Companion Page Monitor</em> in the Safari popover to hand off the active tab URL, keyword, interval, and picked CSS selector straight to the native app.</li>
-          <li><strong>Live Page Monitor:</strong> Monitor any webpage or element selector directly inside the native SwiftUI WebKit view—complete with an offline Restock Demo.</li>
-          <li><strong>Watch Presets &amp; Exportable Alert Log:</strong> Save reusable refresh &amp; keyword templates, search timestamped match history, and export clean CSV or JSON files locally.</li>
-          <li><strong>Alert Sound Lab:</strong> Audition local synthesized tones (Crystal Ping, Double Bell, Urgent Sonar, Rising Pulse) with zero external audio files.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="privacy" class="section">
-      <div class="container">
-        <h2>100% On-Device Privacy — Data Not Collected</h2>
-        <p class="sub">Zero accounts. Zero cloud servers. Zero analytics. Zero tracking.</p>
-        <ul class="checklist">
-          <li><strong>Strictly Local Storage:</strong> Active tab timers, picked CSS selectors, per-domain presets, and alert history remain exclusively on your Apple device.</li>
-          <li><strong>Synthesized Offline Audio:</strong> Alert chimes are generated locally using Web Audio and native audio synthesis—never fetched from third-party hosts.</li>
-          <li><strong>Local Native Handoff Only:</strong> Extension-to-app messaging runs strictly on-device to open your own companion monitor with the URL and selector you chose.</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Auto Refresh+: Page Monitor for Safari</span>
-      <div class="footer-links">
+    <footer class="site">
+      <div>
+        <a href="./">Home</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
-    </div>
-  </footer>
+      <div>© 2026 Auto Refresh+: Page Monitor for Safari. All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script>
+    function normText(str) {
+      return String(str || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    }
+    function parseLocalizedNum(rawNum, hint) {
+      const s = String(rawNum || '').trim().replace(/\s+/g, '');
+      if (!s || !/\d/.test(s)) return null;
+      const h = String(hint || '').trim().toLowerCase();
+      const isZeroDec = ['₫', 'đ', 'vnd', '¥', '￥', 'jpy', '₩', 'krw'].includes(h);
+      const hasComma = s.includes(',');
+      const hasDot = s.includes('.');
+      let out = s;
+      if (hasComma && hasDot) {
+        out = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+      } else if (hasComma) {
+        if (/^\d{1,3}(?:,\d{3})+$/.test(s)) out = s.replace(/,/g, '');
+        else if (/^\d+,\d{1,2}$/.test(s)) out = s.replace(',', '.');
+        else out = s.replace(/,/g, '');
+      } else if (hasDot) {
+        if (/^\d{1,3}(?:\.\d{3}){2,}$/.test(s)) out = s.replace(/\./g, '');
+        else if (/^\d{1,3}\.\d{3}$/.test(s) && (isZeroDec || h === '€' || h === 'eur')) out = s.replace(/\./g, '');
+      }
+      const n = Number(out);
+      return Number.isFinite(n) ? n : null;
+    }
+    function extractPrices(text) {
+      const clean = normText(text);
+      const results = [];
+      const re = /(?:([$€£¥￥₫₩₹]|(?:USD|EUR|GBP|JPY|VND|CAD|AUD|SGD|CHF)\b)\s*(\d+(?:[.,]\d+)*)|(\d+(?:[.,]\d+)*)\s*([€£¥￥₫₩₹đ]|(?:USD|EUR|GBP|JPY|VND|CAD|AUD|SGD|CHF)\b))/gi;
+      let m;
+      while ((m = re.exec(clean)) !== null) {
+        const cur = m[1] || m[4] || '';
+        const num = m[2] || m[3] || '';
+        const val = parseLocalizedNum(num, cur);
+        if (val !== null) results.push({ value: val, raw: m[0].trim() });
+      }
+      if (results.length > 0) return results;
+      const plainRe = /\b\d+(?:[.,]\d+)*\b/g;
+      while ((m = plainRe.exec(clean)) !== null) {
+        const val = parseLocalizedNum(m[0], '');
+        if (val !== null) results.push({ value: val, raw: m[0] });
+      }
+      return results;
+    }
+    function runEvaluator() {
+      const mode = document.getElementById('evMode').value;
+      const logic = document.getElementById('evLogic').value;
+      const kwRaw = document.getElementById('evKeywords').value;
+      const threshRaw = document.getElementById('evThreshold').value;
+      const text = normText(document.getElementById('evPageText').value);
+      const out = document.getElementById('evResult');
+
+      const prices = extractPrices(text);
+      const threshParsed = extractPrices(threshRaw);
+      const threshold = threshParsed.length > 0 ? threshParsed[0].value : parseFloat(String(threshRaw).replace(/,/g, ''));
+      const keywords = kwRaw.split(/[,\n\r，、;]+/).map(normText).filter(Boolean);
+      const lower = text.toLocaleLowerCase();
+
+      const priceBadge = prices.length > 0
+        ? `Detected values: <strong>${prices.map((p) => `${p.raw} (${p.value})`).join(', ')}</strong>`
+        : 'No numeric price or counter detected';
+
+      if (mode === 'price_below' || mode === 'price_above') {
+        if (!Number.isFinite(threshold) || prices.length === 0) {
+          out.innerHTML = `<span class="tone-warn">Waiting:</span> Enter a numeric threshold and page text containing a price or counter.<br/>${priceBadge}`;
+          return;
+        }
+        const best = prices.reduce((b, c) => (mode === 'price_below' ? (c.value < b.value ? c : b) : (c.value > b.value ? c : b)));
+        const hit = mode === 'price_below' ? best.value < threshold : best.value > threshold;
+        if (hit) {
+          const msg = mode === 'price_below'
+            ? `Price dropped below ${threshold}: ${best.raw}`
+            : `Number exceeded ${threshold}: ${best.raw}`;
+          out.innerHTML = `<span class="tone-good">✓ ALERT TRIGGERED:</span> <strong>${msg}</strong><br/>${priceBadge}`;
+        } else {
+          out.innerHTML = `<span class="tone-accent">Monitoring:</span> Current value ${best.raw} does not satisfy ${mode === 'price_below' ? '<' : '>'} ${threshold}.<br/>${priceBadge}`;
+        }
+        return;
+      }
+
+      if (keywords.length === 0) {
+        out.innerHTML = `<span class="tone-warn">Waiting:</span> Enter one or more comma-separated keywords.<br/>${priceBadge}`;
+        return;
+      }
+
+      const matched = keywords.filter((k) => lower.includes(k.toLocaleLowerCase()));
+      const missing = keywords.filter((k) => !matched.includes(k));
+      if (mode === 'appears') {
+        const hit = logic === 'and' ? matched.length === keywords.length : matched.length > 0;
+        if (hit) {
+          out.innerHTML = `<span class="tone-good">✓ ALERT TRIGGERED (${logic.toUpperCase()}):</span> Matched <strong>${matched.join(', ')}</strong><br/>${priceBadge}`;
+        } else {
+          out.innerHTML = `<span class="tone-accent">Monitoring (${logic.toUpperCase()}):</span> Matched ${matched.length}/${keywords.length} keywords (missing: ${missing.join(', ')}).<br/>${priceBadge}`;
+        }
+      } else {
+        const hit = logic === 'and' ? missing.length === keywords.length : missing.length > 0;
+        if (hit) {
+          out.innerHTML = `<span class="tone-good">✓ ALERT TRIGGERED (${logic.toUpperCase()}):</span> Disappeared: <strong>${missing.join(', ')}</strong><br/>${priceBadge}`;
+        } else {
+          out.innerHTML = `<span class="tone-accent">Monitoring (${logic.toUpperCase()}):</span> Keyword(s) still present (${matched.join(', ')}).<br/>${priceBadge}`;
+        }
+      }
+    }
+
+    document.querySelectorAll('.preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.sample;
+        if (kind === 'price') {
+          document.getElementById('evMode').value = 'price_below';
+          document.getElementById('evThreshold').value = '250';
+          document.getElementById('evPageText').value = 'Acoustic Studio Monitor Headphones — In Stock, Ships Today — Flash Deal $229.99';
+        } else if (kind === 'and') {
+          document.getElementById('evMode').value = 'appears';
+          document.getElementById('evLogic').value = 'and';
+          document.getElementById('evKeywords').value = 'In Stock, Ships Today';
+          document.getElementById('evPageText').value = 'Limited Batch — Status: In Stock (Ships Today with Express Delivery)';
+        } else if (kind === 'intl') {
+          document.getElementById('evMode').value = 'price_below';
+          document.getElementById('evThreshold').value = '200';
+          document.getElementById('evPageText').value = 'Preis: €189,50 — Verfügbar • Còn hàng: 1,250,000₫';
+        }
+        runEvaluator();
+      });
+    });
+
+    ['evMode', 'evLogic', 'evKeywords', 'evThreshold', 'evPageText'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', runEvaluator);
+      el.addEventListener('change', runEvaluator);
+    });
+    runEvaluator();
+  </script>
 </body>
 </html>
