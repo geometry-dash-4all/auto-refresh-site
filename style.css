@@ -1,21 +1,56 @@
+/* Auto Refresh+ — US Dollar Greenback & Wall Street Trading Desk Website
+ * Layer 1 (Canvas): Cotton Banknote Parchment #F2EFE4 (Dark #101914)
+ * Layer 2 (Surface): Crisp Reserve White #FAF8F2 (Dark #17241D)
+ * Layer 3 (Ledger Well): #E4E0D0 (Dark #0B120E)
+ * Accents: Federal Reserve Mint Ink Green #15573B (Dark #34D399) + Treasury Seal Gold #9A6B16
+ * Zero CSS gradients.
+ */
 :root {
-  --bg: #f2f2f7;
-  --surface: #ffffff;
-  --surface-2: #e8ecf2;
-  --divider: rgba(15, 23, 42, 0.06);
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #2563eb;
-  --accent-strong: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.11);
-  --good: #059669;
-  --good-bg: rgba(5, 150, 105, 0.12);
-  --warn: #d97706;
-  --warn-bg: rgba(217, 119, 6, 0.13);
-  --danger: #dc2626;
-  --danger-bg: rgba(220, 38, 38, 0.12);
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 24px rgba(15, 23, 42, 0.06);
-  --track-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07);
+  --bg: #f2efe4;
+  --surface: #faf8f2;
+  --surface-2: #e4e0d0;
+  --engraved: rgba(21, 87, 59, 0.22);
+  --divider: rgba(21, 87, 59, 0.14);
+  --text: #102018;
+  --muted: #4b6154;
+  --accent: #15573b;
+  --accent-strong: #0f402b;
+  --accent-soft: rgba(21, 87, 59, 0.11);
+  --gold: #9a6b16;
+  --gold-bg: rgba(154, 107, 22, 0.14);
+  --good: #15573b;
+  --good-bg: rgba(21, 87, 59, 0.12);
+  --warn: #9a6b16;
+  --warn-bg: rgba(154, 107, 22, 0.14);
+  --danger: #b42318;
+  --danger-bg: rgba(180, 35, 24, 0.12);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 3px rgba(16, 32, 24, 0.06), 0 10px 22px rgba(16, 32, 24, 0.06);
+  --track-shadow: inset 0 1px 2px rgba(16, 32, 24, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101914;
+    --surface: #17241d;
+    --surface-2: #0b120e;
+    --engraved: rgba(52, 211, 153, 0.22);
+    --divider: rgba(52, 211, 153, 0.13);
+    --text: #edf5f0;
+    --muted: #93b0a0;
+    --accent: #34d399;
+    --accent-strong: #10b981;
+    --accent-soft: rgba(52, 211, 153, 0.15);
+    --gold: #d4a13e;
+    --gold-bg: rgba(212, 161, 62, 0.16);
+    --good: #34d399;
+    --good-bg: rgba(52, 211, 153, 0.16);
+    --warn: #d4a13e;
+    --warn-bg: rgba(212, 161, 62, 0.18);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.16);
+    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 28px rgba(0, 0, 0, 0.38);
+    --track-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -44,6 +79,7 @@ header.nav {
   padding: 18px 0;
   gap: 16px;
   flex-wrap: wrap;
+  border-bottom: 2px solid var(--engraved);
 }
 
 .nav-brand {
@@ -52,16 +88,18 @@ header.nav {
   gap: 11px;
   text-decoration: none;
   color: var(--text);
+  font-family: "New York", Georgia, "Times New Roman", serif;
   font-weight: 800;
-  font-size: 17px;
-  letter-spacing: -0.025em;
+  font-size: 18px;
+  letter-spacing: -0.015em;
 }
 
 .nav-brand img {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  border-radius: 6px;
+  border: 1px solid var(--engraved);
+  box-shadow: var(--card-shadow);
 }
 
 .nav-links {
@@ -74,8 +112,10 @@ header.nav {
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   transition: color 0.15s ease;
 }
 
@@ -85,7 +125,7 @@ header.nav {
 }
 
 .hero {
-  padding: 52px 0 40px;
+  padding: 50px 0 38px;
   text-align: center;
 }
 
@@ -93,13 +133,15 @@ header.nav {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 18px;
 }
@@ -107,15 +149,16 @@ header.nav {
 h1 {
   margin: 0 auto 18px;
   max-width: 860px;
+  font-family: "New York", Georgia, "Times New Roman", serif;
   font-size: clamp(34px, 5vw, 54px);
   line-height: 1.07;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.025em;
 }
 
 .lead {
   max-width: 720px;
   margin: 0 auto 30px;
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: clamp(16px, 2vw, 18.5px);
   color: var(--muted);
 }
 
@@ -132,25 +175,26 @@ h1 {
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 15px;
+  border-radius: 5px;
+  font-weight: 750;
+  font-size: 14.5px;
   text-decoration: none;
-  border: none;
+  border: 1px solid var(--engraved);
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.1s ease, background 0.15s ease;
+  transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
-.btn:active { transform: scale(0.985); }
+.btn:active { transform: translateY(1px); }
 
 .btn.primary {
-  background: var(--accent);
+  background: #15573b;
+  border-color: #0f402b;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+  box-shadow: 0 6px 16px rgba(21, 87, 59, 0.24);
 }
 
-.btn.primary:hover { background: var(--accent-strong); }
+.btn.primary:hover { background: #0f402b; }
 
 .btn.secondary {
   background: var(--surface);
@@ -158,12 +202,15 @@ h1 {
   box-shadow: var(--card-shadow);
 }
 
-.btn.secondary:hover { color: var(--accent); }
+.btn.secondary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 
 .btn.sm {
   padding: 8px 14px;
   font-size: 13px;
-  border-radius: 9px;
+  border-radius: 4px;
 }
 
 .trust-bar {
@@ -172,8 +219,9 @@ h1 {
   gap: 22px;
   flex-wrap: wrap;
   margin-top: 26px;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -193,14 +241,15 @@ h1 {
 .showcase-card img {
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--engraved);
   display: block;
 }
 
 .showcase-card figcaption {
   margin-top: 10px;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 650;
   color: var(--muted);
 }
 
@@ -213,8 +262,9 @@ h1 {
 
 .section-head h2 {
   margin: 0 0 10px;
+  font-family: "New York", Georgia, serif;
   font-size: clamp(26px, 3.5vw, 36px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .section-head p {
@@ -232,28 +282,29 @@ h1 {
 
 .card {
   background: var(--surface);
-  border: none;
-  border-radius: 18px;
-  padding: 24px;
+  border: 1.5px solid var(--engraved);
+  border-radius: 7px;
+  padding: 22px;
   box-shadow: var(--card-shadow);
 }
 
 .card-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold);
   display: grid;
   place-items: center;
-  font-size: 19px;
+  font-size: 18px;
   margin-bottom: 14px;
 }
 
 .card h3 {
   margin: 0 0 8px;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  font-size: 17.5px;
+  letter-spacing: -0.015em;
 }
 
 .card p {
@@ -262,12 +313,12 @@ h1 {
   font-size: 14.5px;
 }
 
-/* Interactive Evaluator Tool Box */
+/* Interactive Trading Desk Evaluator Box */
 .tool-box {
   background: var(--surface);
-  border: none;
-  border-radius: 22px;
-  padding: 28px;
+  border: 1.5px solid var(--engraved);
+  border-radius: 8px;
+  padding: 26px;
   margin: 28px 0 46px;
   box-shadow: var(--card-shadow);
 }
@@ -278,12 +329,15 @@ h1 {
   align-items: flex-start;
   gap: 16px;
   flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--divider);
 }
 
 .tool-box h2 {
   margin: 0 0 6px;
-  font-size: 24px;
-  letter-spacing: -0.025em;
+  font-family: "New York", Georgia, serif;
+  font-size: 23px;
+  letter-spacing: -0.02em;
 }
 
 .tool-grid {
@@ -304,19 +358,20 @@ h1 {
 }
 
 .tool-field label {
-  font-size: 11.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .tool-field input,
 .tool-field select,
 .tool-field textarea {
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: none;
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--engraved);
   background: var(--surface-2);
   box-shadow: var(--track-shadow);
   font-size: 14.5px;
@@ -333,7 +388,7 @@ h1 {
 .tool-field select:focus,
 .tool-field textarea:focus {
   outline: none;
-  box-shadow: var(--track-shadow), 0 0 0 2px rgba(37, 99, 235, 0.28);
+  border-color: var(--accent);
 }
 
 .tool-presets {
@@ -344,36 +399,39 @@ h1 {
 }
 
 .preset-chip {
-  border: none;
+  border: 1px solid var(--engraved);
   background: var(--surface-2);
   box-shadow: var(--track-shadow);
   color: var(--text);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .preset-chip:hover {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
 .tool-out {
   margin-top: 18px;
-  padding: 16px 18px;
-  border-radius: 14px;
+  padding: 15px 17px;
+  border-radius: 5px;
+  border: 1px solid var(--engraved);
   background: var(--surface-2);
   box-shadow: var(--track-shadow);
-  font-size: 15px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 14px;
   line-height: 1.55;
 }
 
-.tone-good { color: var(--good); font-weight: 700; }
-.tone-warn { color: var(--warn); font-weight: 700; }
-.tone-danger { color: var(--danger); font-weight: 700; }
-.tone-accent { color: var(--accent); font-weight: 700; }
+.tone-good { color: var(--good); font-weight: 800; }
+.tone-warn { color: var(--warn); font-weight: 800; }
+.tone-danger { color: var(--danger); font-weight: 800; }
+.tone-accent { color: var(--accent); font-weight: 800; }
 
 /* FAQ & Prose */
 .faq-grid {
@@ -408,32 +466,34 @@ h1 {
 
 .prose p,
 .prose li {
-  color: #334155;
+  color: var(--muted);
 }
 
 .prose code {
   background: var(--surface-2);
+  border: 1px solid var(--engraved);
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 13px;
 }
 
 .prose-card {
   background: var(--surface);
-  border-radius: 18px;
+  border: 1px solid var(--engraved);
+  border-radius: 7px;
   padding: 24px 28px;
   box-shadow: var(--card-shadow);
   margin-bottom: 20px;
 }
 
 footer.site {
-  border-top: 1px solid var(--divider);
+  border-top: 2px solid var(--engraved);
   padding: 28px 0 46px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -441,6 +501,7 @@ footer.site a {
   color: var(--muted);
   text-decoration: none;
   margin-right: 18px;
+  font-weight: 650;
 }
 
 footer.site a:hover { color: var(--accent); }
