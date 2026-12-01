@@ -23,8 +23,8 @@
 
   <main class="section">
     <div class="container prose">
-      <h1>Auto Refresh+: Page Monitor — Support &amp; Setup (v1.1.0)</h1>
-      <p>Follow the quick steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, use the new Visual Element Picker &amp; Live SPA Watcher, or contact support.</p>
+      <h1>Auto Refresh+: Page Monitor — Support &amp; Setup (v1.2.0)</h1>
+      <p>Follow the quick steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, configure Price Thresholds, AND/OR keywords, and Element-Scoped SPA alerts, or contact support.</p>
 
       <h2>Enable in Safari on Mac</h2>
       <ol>
@@ -48,6 +48,12 @@
       </ul>
 
       <h2>Frequently Asked Questions</h2>
+      <h3>How does Price Threshold Watching (&lt; $250) work?</h3>
+      <p>Select <strong>Price &lt; X</strong> or <strong>Number &gt; X</strong> in the Watch Mode selector and enter your target threshold (for example, <code>250</code>). Auto Refresh+ parses localized currencies including <code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, and <code>¥3,500</code> as well as plain numeric counters.</p>
+
+      <h3>What is the difference between Match ANY (OR) and Match ALL (AND)?</h3>
+      <p>Choose <strong>Match ANY (OR)</strong> to alert when any comma-separated keyword matches, or <strong>Match ALL (AND)</strong> to wait until every listed keyword (such as <code>In Stock, Ships Today</code>) is matched together.</p>
+
       <h3>How does "Pick Area to Watch" avoid false alarms from ads or clocks?</h3>
       <p>Click <strong>Pick Area to Watch</strong> inside the Safari popover, hover over the exact price, stock, or status box you care about, and click to lock it. Auto Refresh+ automatically filters out dynamic framework class hashes to generate a stable CSS selector and monitors only that element.</p>
 
