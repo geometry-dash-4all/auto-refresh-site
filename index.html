@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto Refresh+: Page Monitor for Safari — Tab Reload &amp; Keyword Alert App</title>
-  <meta name="description" content="Auto-reload any Safari tab on custom or random intervals (1s to 24h) and get instant sound &amp; visual alerts when a keyword, price, or stock status changes. 100% local on Mac, iPhone, and iPad.">
+  <title>Auto Refresh+: Page Monitor for Safari — Tab Reload &amp; Live Element Watcher</title>
+  <meta name="description" content="Auto-reload any Safari tab on custom or random intervals, pick exact price/stock elements to watch, catch live SPA DOM updates with Before→After diffs, and hear instant local chimes. 100% on-device for Mac, iPhone, and iPad.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,9 +26,9 @@
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <span class="badge">Universal for Mac, iPhone &amp; iPad Safari • $2.99 One-Time</span>
-        <h1>Auto-reload Safari tabs &amp; catch page changes the second they happen.</h1>
-        <p class="lead"><strong>Auto Refresh+: Page Monitor</strong> reloads any Safari tab on a fixed or randomized timer—and triggers an instant sound chime, on-page highlight, and alert banner the moment your watched keyword, stock status, or price changes. <strong>100% local on your device.</strong></p>
+        <span class="badge">v1.1.0 Universal for Mac, iPhone &amp; iPad Safari • $2.99 One-Time</span>
+        <h1>Pick any price or stock box in Safari &amp; catch live changes the second they happen.</h1>
+        <p class="lead"><strong>Auto Refresh+: Page Monitor</strong> reloads any Safari tab on a fixed or randomized timer, locks onto exact page regions with an interactive Visual Element Picker, detects live SPA DOM changes between reloads with side-by-side <strong>Before → After</strong> alerts, and plays crisp synthesized chimes—<strong>100% locally on your device.</strong></p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="support.html">Safari Setup Guide</a>
           <a class="btn btn-secondary" href="privacy.html">Read Privacy Commitment</a>
@@ -38,23 +38,23 @@
 
     <section id="features" class="section">
       <div class="container">
-        <h2>Precision monitoring built natively for Safari</h2>
+        <h2>Precision monitoring built natively for Safari (v1.1.0)</h2>
         <div class="grid">
           <article class="card">
-            <h3>Custom &amp; Random Timers (1s–24h)</h3>
-            <p>Choose quick presets (1s, 5s, 15s, 30s, 1m, 5m), type any custom duration, or turn on Random Interval between custom Min and Max bounds.</p>
+            <h3>Pick Area to Watch (Element Picker)</h3>
+            <p>Hover and click any price, stock, or status box inside Safari to capture a stable CSS selector—ignoring noisy ads, sidebars, and dynamic class hashes.</p>
           </article>
           <article class="card">
-            <h3>Keyword Appears &amp; Disappears</h3>
-            <p>Watch multiple comma-separated phrases like “In Stock, Add to Cart” appearing or “Sold Out” disappearing—with full Unicode, Vietnamese, and CJK support.</p>
+            <h3>Live SPA MutationObserver</h3>
+            <p>Catches live AJAX, WebSocket, and React/SPA updates inside your watched element even between full page reloads, pulsing the box with a Before → After diff banner.</p>
           </article>
           <article class="card">
-            <h3>Smart Any-Change Diff</h3>
-            <p>Detects meaningful visible text updates while automatically ignoring live ticking clocks, ISO timestamps, and “5 seconds ago” counters.</p>
+            <h3>3 Synthesized Chimes + Visual Pulse</h3>
+            <p>Choose Crystal Ping, Double Bell, or Urgent Sonar with an instant Test Chime button and automatic screen-edge visual pulse fallback when audio is muted.</p>
           </article>
           <article class="card">
-            <h3>Chime, Highlight &amp; Keep Scroll</h3>
-            <p>Plays a crisp local chime, highlights matched text directly on the page, auto-stops on match, preserves scroll position, and supports hard cache-bypass reloads.</p>
+            <h3>Active Hours &amp; Max Reload Cap</h3>
+            <p>Combine custom (1s–24h) or random intervals with Active Hours and Auto-Stop After N Reloads so monitored tabs never refresh overnight unintentionally.</p>
           </article>
         </div>
       </div>
@@ -62,13 +62,13 @@
 
     <section id="companion" class="section alt">
       <div class="container">
-        <h2>Complete Native SwiftUI Companion App Included</h2>
+        <h2>Complete Native SwiftUI Companion App + One-Tap Native Bridge</h2>
         <p class="sub">Buy once ($2.99 Universal Purchase) for Mac, iPhone, and iPad.</p>
         <ul class="checklist">
-          <li><strong>Live Page Monitor:</strong> Monitor any webpage directly inside the native app with an interactive offline Restock Demo to test keyword alerts in seconds.</li>
-          <li><strong>Watch Presets:</strong> Save reusable refresh &amp; keyword templates for ticket drops, limited restocks, order trackers, and status dashboards.</li>
-          <li><strong>Exportable Alert Log:</strong> Browse timestamped match history and export clean CSV or JSON files locally.</li>
-          <li><strong>Alert Sound Lab:</strong> Audition 4 synthesized local chimes (Emerald Chime, Rising Pulse, Radar Sonar, Crystal Bell) with zero external audio files.</li>
+          <li><strong>One-Tap Safari Companion Bridge:</strong> Click <em>Open in Companion Page Monitor</em> in the Safari popover to hand off the active tab URL, keyword, interval, and picked CSS selector straight to the native app.</li>
+          <li><strong>Live Page Monitor:</strong> Monitor any webpage or element selector directly inside the native SwiftUI WebKit view—complete with an offline Restock Demo.</li>
+          <li><strong>Watch Presets &amp; Exportable Alert Log:</strong> Save reusable refresh &amp; keyword templates, search timestamped match history, and export clean CSV or JSON files locally.</li>
+          <li><strong>Alert Sound Lab:</strong> Audition local synthesized tones (Crystal Ping, Double Bell, Urgent Sonar, Rising Pulse) with zero external audio files.</li>
         </ul>
       </div>
     </section>
@@ -78,9 +78,9 @@
         <h2>100% On-Device Privacy — Data Not Collected</h2>
         <p class="sub">Zero accounts. Zero cloud servers. Zero analytics. Zero tracking.</p>
         <ul class="checklist">
-          <li><strong>Strictly Local Storage:</strong> Active tab timers, per-domain presets, and alert history remain exclusively on your Apple device.</li>
+          <li><strong>Strictly Local Storage:</strong> Active tab timers, picked CSS selectors, per-domain presets, and alert history remain exclusively on your Apple device.</li>
           <li><strong>Synthesized Offline Audio:</strong> Alert chimes are generated locally using Web Audio and native audio synthesis—never fetched from third-party hosts.</li>
-          <li><strong>One-Time Universal Purchase:</strong> Full access on Mac, iPhone, and iPad with zero recurring fees or ads.</li>
+          <li><strong>Local Native Handoff Only:</strong> Extension-to-app messaging runs strictly on-device to open your own companion monitor with the URL and selector you chose.</li>
         </ul>
       </div>
     </section>

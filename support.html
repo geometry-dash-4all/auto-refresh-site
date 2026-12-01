@@ -23,14 +23,14 @@
 
   <main class="section">
     <div class="container prose">
-      <h1>Auto Refresh+: Page Monitor — Support &amp; Setup</h1>
-      <p>Follow the quick steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, or reach out anytime through our support tracker.</p>
+      <h1>Auto Refresh+: Page Monitor — Support &amp; Setup (v1.1.0)</h1>
+      <p>Follow the quick steps below to enable <strong>Auto Refresh+: Page Monitor</strong> in Safari on Mac, iPhone, or iPad, use the new Visual Element Picker &amp; Live SPA Watcher, or contact support.</p>
 
       <h2>Enable in Safari on Mac</h2>
       <ol>
         <li>Open <strong>Auto Refresh Plus</strong> from Applications and open the <strong>Safari Setup</strong> tab.</li>
         <li>Click <strong>Open Safari Extension Settings</strong> and check the box next to <strong>Auto Refresh+: Page Monitor</strong>.</li>
-        <li>Grant website access so Auto Refresh+ can display live countdown pills, preserve scroll position, and highlight matched keywords immediately after each reload.</li>
+        <li>Grant website access so Auto Refresh+ can run the Visual Element Picker, live SPA MutationObserver alerts, scroll restoration, and keyword highlighting on monitored pages.</li>
       </ol>
 
       <h2>Enable in Safari on iPhone &amp; iPad</h2>
@@ -38,7 +38,7 @@
         <li>Open <strong>Settings → Apps → Safari → Extensions</strong>.</li>
         <li>Tap <strong>Auto Refresh+: Page Monitor</strong> and switch <strong>Allow Extension</strong> ON.</li>
         <li>Under Permissions, choose <strong>Allow</strong> for All Websites (or specific sites you monitor).</li>
-        <li>In Safari, tap the Extensions icon in the address bar anytime to configure custom or random intervals, keyword alerts, and active monitored tabs.</li>
+        <li>In Safari, tap the Extensions icon in the address bar anytime to pick a watched area, choose a chime tone, configure Active Hours or Max Reloads, or open the page in the native Companion Monitor.</li>
       </ol>
 
       <h2>Keyboard Shortcuts (macOS Safari)</h2>
@@ -48,14 +48,20 @@
       </ul>
 
       <h2>Frequently Asked Questions</h2>
-      <h3>How does Smart Any-Change avoid false alarms from ticking clocks?</h3>
-      <p>Before comparing visible text across reloads, Auto Refresh+ normalizes whitespace and masks volatile ISO timestamps, 12h/24h clocks, and relative phrases like “5 seconds ago” or “just now”—so you are alerted only when real page content changes.</p>
+      <h3>How does "Pick Area to Watch" avoid false alarms from ads or clocks?</h3>
+      <p>Click <strong>Pick Area to Watch</strong> inside the Safari popover, hover over the exact price, stock, or status box you care about, and click to lock it. Auto Refresh+ automatically filters out dynamic framework class hashes to generate a stable CSS selector and monitors only that element.</p>
 
-      <h3>Can I watch for multiple keywords at once?</h3>
-      <p>Yes. Separate keywords with commas (for example, <code>In Stock, Add to Cart, Available</code>). Matching is case-insensitive and fully supports accented Vietnamese, European scripts, and CJK languages.</p>
+      <h3>Does it detect live updates on React / SPA pages between reloads?</h3>
+      <p>Yes. While monitoring is active, Auto Refresh+ attaches a lightweight local <code>MutationObserver</code> that catches live AJAX, WebSocket, and SPA DOM edits immediately—pulsing the changed box and displaying a side-by-side <strong>Before → After</strong> alert banner.</p>
 
-      <h3>Does Auto Refresh+ collect any browsing data?</h3>
-      <p>No. Every timer, keyword check, sound chime, and alert log runs 100% locally on your Apple device with zero external servers or analytics.</p>
+      <h3>What happens if Safari blocks audio autoplay for the alert chime?</h3>
+      <p>All 3 chime tones (<strong>Crystal Ping</strong>, <strong>Double Bell</strong>, <strong>Urgent Sonar</strong>) are synthesized locally via Web Audio API. If a tab has not yet received user interaction and Safari suspends audio playback, Auto Refresh+ automatically triggers a crisp emerald screen-edge visual pulse alongside the alert banner.</p>
+
+      <h3>How do Active Hours and Max Reloads work?</h3>
+      <p>Set <strong>Max Reloads</strong> (e.g., 50) to stop refreshing automatically after N reloads, or enable <strong>Active Hours</strong> (such as 08:00 to 22:00) so monitoring pauses gently outside your schedule.</p>
+
+      <h3>Can I watch for multiple keywords in Vietnamese, Japanese, Chinese, or Korean?</h3>
+      <p>Yes. Separate keywords with commas (for example, <code>In Stock, Còn hàng, 在庫あり</code>). Matching is case-insensitive with full Unicode NFC normalization.</p>
 
       <h2>Contact Support</h2>
       <p>Have a question, bug report, or feature suggestion? Open a ticket on our official support page:<br>
