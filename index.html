@@ -82,27 +82,28 @@
     </header>
 
     <section class="hero">
-      <h1>Watch Price Drops &amp; Live Page Changes Inside Safari</h1>
+      <div class="hero-copy">
+        <h1>Watch Price Drops &amp; Live Page Changes Inside Safari</h1>
       <p class="lead">
-        Auto Refresh+: Page Monitor reloads any Safari tab on fixed or random intervals, alerts on numeric price drops (<code>Price &lt; X</code>) and <code>AND</code>/<code>OR</code> keywords, locks onto exact page regions, and catches live SPA edits — 100% on-device.
+        Auto Refresh+ reloads Safari tabs on fixed or random timers, watches prices drop below your target, and alerts you locally when text appears or parts of a page change.
       </p>
       <div class="cta-row">
         <a class="btn primary" href="support.html#install">Get Auto Refresh+ for Safari</a>
         <a class="btn secondary" href="#evaluator">Try Live Keyword &amp; Price Evaluator</a>
       </div>
-    </section>
-
-    <!-- 3-Column App & Extension Showcase -->
-    <section class="showcase-grid" aria-label="Product screenshots">
-      <figure class="card showcase-card">
-        <img src="assets/preview-1.jpg" alt="Auto Refresh+ 3-tab Safari popup timer and live element monitor" loading="lazy" />
+      </div>
+      <figure class="hero-media">
+        <img src="assets/preview-1.jpg" alt="Auto Refresh+ 3-tab Safari popup timer and live element monitor" />
         <figcaption>3-Tab Safari Popover: Hero Timer, Random Jitter, Active Hours &amp; Max Reloads</figcaption>
       </figure>
-      <figure class="card showcase-card">
+    </section>
+
+    <section class="secondary-shots" aria-label="Additional screenshots">
+      <figure class="shot-plain">
         <img src="assets/preview-2.jpg" alt="Price Drop threshold watcher and AND/OR keyword monitor with Before to After diff banner" loading="lazy" />
         <figcaption>Monitor Tab: Price &lt; X Thresholds, AND/OR Keywords &amp; Live SPA Diffs</figcaption>
       </figure>
-      <figure class="card showcase-card">
+      <figure class="shot-plain">
         <img src="assets/preview-3.jpg" alt="Auto Refresh+ native SwiftUI Companion App on iPhone and iPad" loading="lazy" />
         <figcaption>Native Companion App &amp; Alert History Included for Mac, iPhone &amp; iPad</figcaption>
       </figure>
@@ -115,32 +116,26 @@
 
     <section class="grid-3">
       <article class="card">
-        <div class="card-icon">⏱</div>
         <h3>1s–24h &amp; Random Timers</h3>
         <p>Pick quick presets (1s to 5m), parse custom durations like <code>2m30s</code>, randomize reload timing between Min &amp; Max, and guard tabs with Active Hours &amp; Max Reloads.</p>
       </article>
       <article class="card">
-        <div class="card-icon">🏷</div>
         <h3>Price &lt; X &amp; Counter Alerts</h3>
         <p>Parse localized currencies (<code>$249.99</code>, <code>€199,50</code>, <code>£99</code>, <code>1,250,000₫</code>, <code>¥3,500</code>) and numeric counters to trigger alerts only when values cross your target.</p>
       </article>
       <article class="card">
-        <div class="card-icon">🔎</div>
         <h3>AND / OR Multi-Keyword Logic</h3>
         <p>Switch between <strong>Match ANY (OR)</strong> and <strong>Match ALL (AND)</strong> for Appears or Disappears triggers across English, Vietnamese, and CJK with full Unicode NFC support.</p>
       </article>
       <article class="card">
-        <div class="card-icon">◎</div>
         <h3>Element Picker &amp; Live SPA</h3>
         <p>Tap any price or stock box to lock a stable CSS selector (ignoring dynamic class hashes) and catch AJAX/SPA DOM updates between reloads with Before → After diffs.</p>
       </article>
       <article class="card">
-        <div class="card-icon">🔔</div>
         <h3>3 Chimes &amp; Alert History</h3>
         <p>Synthesize Crystal Ping, Double Bell, or Urgent Sonar locally via Web Audio API with visual pulse fallback, jump back to the last 20 alerts, or start 15s watch via macOS right-click.</p>
       </article>
       <article class="card">
-        <div class="card-icon">🔒</div>
         <h3>Native App &amp; Zero Tracking</h3>
         <p>Hand off any active tab URL, keyword, and CSS selector directly to the native SwiftUI Companion App. Zero cloud servers, zero accounts, and 8-language popup localization.</p>
       </article>
